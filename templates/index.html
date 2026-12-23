@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Moja CRUD Aplikacija</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 40px auto; }
+        .red { display: flex; gap: 10px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Evidencija stavki</h2>
+
+    <!-- Forma za dodavanje (CREATE) -->
+    <form action="/dodaj" method="POST">
+        <input type="text" name="naziv" placeholder="Unesi novu stavku..." required>
+        <button type="submit">Dodaj</button>
+    </form>
+    <hr>
+
+    <!-- Lista stavki (READ, UPDATE, DELETE) -->
+    {% for s in stavke %}
+    <div class="red">
+        <form action="/izmeni/{{ s[0] }}" method="POST" style="display:inline;">
+            <input type="text" name="naziv" value="{{ s[1] }}" required>
+            <button type="submit">Sačuvaj izmenu</button>
+        </form>
+        <a href="/obrisi/{{ s[0] }}"><button type="button">Obriši</button></a>
+    </div>
+    {% endfor %}
+</body>
+</html>
