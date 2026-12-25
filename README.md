@@ -3,7 +3,7 @@
 Jednostavna veb aplikacija za vođenje evidencije knjiga napravljena u Python-u (Flask) sa SQLite bazom podataka i postavljena na Render oblak.
 
 ## Linkovi
-- **Aplikacija uživo:** https://onrender.com
+- **Aplikacija uživo:** https://crud-projekat.onrender.com
 - **Izvorni kod:** https://github.com
 
 
