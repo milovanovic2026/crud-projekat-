@@ -2,31 +2,113 @@
 <html lang="sr">
 <head>
     <meta charset="UTF-8">
-    <title>Moja CRUD Aplikacija</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja evidencija</title>
     <style>
-        body { font-family: Arial; max-width: 600px; margin: 40px auto; }
-        .red { display: flex; gap: 10px; margin-bottom: 10px; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            margin: 0;
+            padding: 24px 16px;
+        }
+        .okvir {
+            max-width: 680px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        h2 {
+            margin-top: 0;
+            color: #1d4ed8;
+        }
+        .forma-dodaj {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            color: #ffffff;
+        }
+        .dugme-dodaj {
+            background-color: #1d4ed8;
+        }
+        .dugme-sacuvaj {
+            background-color: #15803d;
+        }
+        .dugme-obrisi {
+            background-color: #b91c1c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .red-izmena {
+            display: flex;
+            gap: 8px;
+        }
+        .prazno {
+            color: #64748b;
+            font-size: 14px;
+        }
     </style>
 </head>
 <body>
-    <h2>Evidencija stavki</h2>
+    <div class="okvir">
+        <h2>Moja evidencija</h2>
 
-    <!-- Forma za dodavanje (CREATE) -->
-    <form action="/dodaj" method="POST">
-        <input type="text" name="naziv" placeholder="Unesi novu stavku..." required>
-        <button type="submit">Dodaj</button>
-    </form>
-    <hr>
-
-    <!-- Lista stavki (READ, UPDATE, DELETE) -->
-    {% for s in stavke %}
-    <div class="red">
-        <form action="/izmeni/{{ s[0] }}" method="POST" style="display:inline;">
-            <input type="text" name="naziv" value="{{ s[1] }}" required>
-            <button type="submit">Sačuvaj izmenu</button>
+        <form class="forma-dodaj" action="/dodaj" method="POST">
+            <input type="text" name="naziv" placeholder="Unesi novu stavku..." required>
+            <button class="dugme-dodaj" type="submit">Dodaj</button>
         </form>
-        <a href="/obrisi/{{ s[0] }}"><button type="button">Obriši</button></a>
+
+        {% if stavke %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Stavka i akcije</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in stavke %}
+                <tr>
+                    <td>{{ s[0] }}</td>
+                    <td>
+                        <div class="red-izmena">
+                            <form class="red-izmena" style="flex: 1;" action="/izmeni/{{ s[0] }}" method="POST">
+                                <input type="text" name="naziv" value="{{ s[1] }}" required>
+                                <button class="dugme-sacuvaj" type="submit">Sačuvaj</button>
+                            </form>
+                            <a href="/obrisi/{{ s[0] }}"><button class="dugme-obrisi" type="button">Obriši</button></a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="prazno">Trenutno nema unetih stavki. Dodaj prvu iznad.</p>
+        {% endif %}
     </div>
-    {% endfor %}
 </body>
 </html>
