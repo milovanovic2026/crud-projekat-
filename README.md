@@ -6,6 +6,7 @@ Jednostavna veb aplikacija za vođenje evidencije knjiga napravljena u Python-u 
 - **Aplikacija uživo:** https://onrender.com
 - **Izvorni kod:** https://github.com
 
+
 ## Funkcionalnosti (CRUD)
 - **Create (Dodavanje):** unos nove knjige i autora preko forme (`/dodaj`).
 - **Read (Prikaz):** pregled svih sačuvanih knjiga u tabeli (`/`).
