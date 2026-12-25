@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moja evidencija</title>
+    <title>Evidencija knjiga</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -74,11 +74,11 @@
 </head>
 <body>
     <div class="okvir">
-        <h2>Moja evidencija</h2>
+        <h2>Evidencija knjiga</h2>
 
         <form class="forma-dodaj" action="/dodaj" method="POST">
-            <input type="text" name="naziv" placeholder="Unesi novu stavku..." required>
-            <button class="dugme-dodaj" type="submit">Dodaj</button>
+            <input type="text" name="naziv" placeholder="Unesi naziv knjige i autora..." required>
+            <button class="dugme-dodaj" type="submit">Dodaj knjigu</button>
         </form>
 
         {% if stavke %}
@@ -86,7 +86,7 @@
             <thead>
                 <tr>
                     <th>#</th>
-                    <th>Stavka i akcije</th>
+                    <th>Knjiga i akcije</th>
                 </tr>
             </thead>
             <tbody>
@@ -107,7 +107,7 @@
             </tbody>
         </table>
         {% else %}
-        <p class="prazno">Trenutno nema unetih stavki. Dodaj prvu iznad.</p>
+        <p class="prazno">Trenutno nema unetih knjiga. Dodaj prvu knjigu iznad.</p>
         {% endif %}
     </div>
 </body>
